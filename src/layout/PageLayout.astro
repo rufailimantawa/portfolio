@@ -3,25 +3,25 @@ import Footer from "@components/Footer.astro";
 import Head from "@components/Head.astro";
 import Header from "@components/Header.astro";
 import { SITE } from "@consts";
-import "@styles/global.css"
+import "@styles/global.css";
 import SpeedInsights from "@vercel/speed-insights/astro";
 
 type Props = {
-	title: string;
-	descr: string;
-}
+  title: string;
+  descr: string;
+};
 
-const { title, descr } = Astro.props
+const { title, descr } = Astro.props;
 ---
 
 <html lang="en">
-<Head title={`${title} | ${SITE.Name}`} description={descr} />
-<body>
-	<SpeedInsights />
-	<Header />
-	<main>
-		<slot />
-		<Footer />
-	</main>
-</body>
+  <Head title={`${title} | ${SITE.Name}`} description={descr} />
+  <body>
+    <SpeedInsights />
+    <Header />
+    <main>
+      <slot />
+      <Footer />
+    </main>
+  </body>
 </html>

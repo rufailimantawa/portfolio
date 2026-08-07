@@ -1,15 +1,15 @@
 ---
 import Container from "./Container.astro";
-import Link from "./Link.astro"
-import { SITE } from "@consts"
+import Link from "./Link.astro";
+import { SITE } from "@consts";
 ---
 
-<header class="border-b border-gray-300 dark:border-gray-800">
-	<Container>
-		<div class="flex flex-wrap justify-between">
-			<Link href="/" underlined={false}>
-				<span class="font-semibold">{SITE.Name}</span>
-			</Link>
-		</div>
-	</Container>
+<header class="header border-b border-gray-300 dark:border-gray-800">
+  <Container>
+    <div class="flex flex-wrap justify-between">
+      <Link href="/" underlined={false}>
+        <span class="font-semibold">{SITE.Name}</span>
+      </Link>
+    </div>
+  </Container>
 </header>

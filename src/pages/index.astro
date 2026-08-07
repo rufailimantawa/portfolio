@@ -1,15 +1,9 @@
 ---
-import Container from "@components/Container.astro";
-import Guttered from "@components/Guttered.astro";
-import ProfileCard from "@components/ProfileCard.astro";
-import { HOME } from "@consts";
-import PageLayout from "@layout/PageLayout.astro";
+import Empty from "@components/Empty.astro";
+import { HOME_META } from "@consts";
+import IndexLayout from "@layout/IndexLayout.astro";
 ---
 
-<PageLayout title={HOME.Title} descr={HOME.Descr}>
-	<Container>
-		<Guttered>
-			<ProfileCard />
-		</Guttered>
-	</Container>
-</PageLayout>
+<IndexLayout page="home" title={HOME_META.Title} descr={HOME_META.Descr}>
+  <Empty />
+</IndexLayout>

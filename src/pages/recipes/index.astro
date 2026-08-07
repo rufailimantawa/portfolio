@@ -1,0 +1,13 @@
+---
+import Empty from "@components/Empty.astro";
+import { RECIPES_META } from "@consts";
+import IndexLayout from "@layout/IndexLayout.astro";
+---
+
+<IndexLayout
+  page="recipes"
+  title={RECIPES_META.Title}
+  descr={RECIPES_META.Descr}
+>
+  <Empty />
+</IndexLayout>

@@ -4,4 +4,5 @@ export default {
 	content: [
 		"./src/**/*.astro"
 	],
+	plugins: [require("@tailwindcss/typography")],
 }

@@ -1,0 +1,15 @@
+---
+import { ABOUT_META } from "@consts";
+import IndexLayout from "@layout/IndexLayout.astro";
+---
+
+<IndexLayout page="about" title={ABOUT_META.Title} descr={ABOUT_META.Descr}>
+  <div class="space-y-3 py-4 prose prose-slate dark:prose-invert">
+    <h3 class="">About</h3>
+    <p>
+      I'm self-taught, solo founder, and developer based in Zamfara, Nigeria, I
+      build software, write about what I'm learning, and share the process along
+      the way.
+    </p>
+  </div>
+</IndexLayout>

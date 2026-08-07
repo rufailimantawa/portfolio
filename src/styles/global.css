@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -29,26 +30,74 @@ footer #footer {
 	@apply py-6 text-sm;
 }
 
-div.profile-card {
+.hero {
 	@apply border-b border-gray-300 dark:border-gray-800;
-	@apply px-4 -mx-4;
-	& .profile-banner {
-		@apply bg-gray-400 h-48 -mx-4;
-		& img {
-			@apply w-full h-full object-cover;
+	@apply p-4 -mx-4;
+
+	& .banner {
+		@apply -m-4 relative overflow-hidden h-49;
+		background:
+			radial-gradient(ellipse 70% 25% at 50% 25%, rgba(120, 60, 180, 0.35), transparent 60%),
+			radial-gradient(ellipse 70% 25% at 50% 75%, rgba(30, 100, 160, 0.3), transparent 60%),
+			linear-gradient(180deg, #0d0b1e 0%, #191233 45%, #0a0a14 100%);
+
+		& .stars {
+			@apply absolute inset-0;
+			background-image:
+				radial-gradient(1.5px 1.5px at 15% 25%, #fff, transparent),
+				radial-gradient(2px 2px at 75% 15%, #fff, transparent),
+				radial-gradient(7px 2.5px at 35% 49%, #fff, transparent),
+				radial-gradient(1px 1px at 85% 45%, #fff, transparent),
+				radial-gradient(14px 1px at 5% 55%, #fff, transparent),
+				radial-gradient(1px 1px at 55% 80%, #fff, transparent),
+				radial-gradient(1.5px 1.5px at 30% 85%, #fff, transparent),
+				radial-gradient(1px 1px at 95% 75%, #fff, transparent);
+			animation: twinkle 16s linear infinite;
+		}
+
+	}
+
+	& .identity {
+		@apply relative -mt-8 md:-mt-16 z-10;
+
+		& .avatar {
+			@apply w-16 md:w-32 aspect-square p-px bg-gray-300 dark:bg-gray-800 rounded-xl;
+
+			& img {
+				border-radius: inherit;
+			}
+		}
+
+		& .name {
+			@apply text-2xl font-semibold mt-4;
+		}
+
+		& .bio {
+			@apply text-sm text-gray-800 dark:text-gray-200 mt-2;
 		}
 	}
-	& .profile-picture {
-		@apply w-32 aspect-square -mt-18;
-		@apply rounded-lg;
-		& img {
-			border-radius: inherit;
+
+	& .tabs {
+		@apply flex border-t border-gray-300 dark:border-gray-800 -m-4 mt-8 text-sm;
+
+		& a {
+			@apply px-4 py-2;
+		}
+
+		& a.active {
+			@apply font-bold border-b-2 border-gray-800 dark:border-gray-200;
 		}
 	}
-	& .profile-name {
-		@apply text-2xl font-semibold pt-4;
+}
+
+@keyframes twinkle {
+
+	0%,
+	100% {
+		opacity: 0.25;
 	}
-	& .profile-bio {
-		@apply text-sm text-gray-800 dark:text-gray-200;
+
+	50% {
+		opacity: 1i;
 	}
 }

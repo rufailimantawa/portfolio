@@ -1,0 +1,23 @@
+---
+import Container from "@components/Container.astro";
+import PageLayout from "./PageLayout.astro";
+import Guttered from "@components/Guttered.astro";
+import ProfileHero from "@components/ProfileHero.astro";
+
+interface Props {
+  title: string;
+  descr: string;
+  page: "home" | "about" | "articles" | "recipes" | "tracks";
+}
+
+const { title, descr, page } = Astro.props;
+---
+
+<PageLayout title={title} descr={descr}>
+  <Container>
+    <Guttered>
+      <ProfileHero activeTab={page} />
+      <slot />
+    </Guttered>
+  </Container>
+</PageLayout>

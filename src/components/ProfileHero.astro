@@ -1,0 +1,67 @@
+---
+import { SITE } from "@consts";
+import BadgeContainer from "./BadgeContainer.astro";
+import Badge from "./Badge.astro";
+
+interface Props {
+  activeTab?: "home" | "about" | "articles" | "recipes" | "tracks";
+}
+
+const { activeTab = "home" } = Astro.props;
+const tabs = [
+  { key: "home", label: "Home", href: "/" },
+  { key: "about", label: "About", href: "/about" },
+  { key: "articles", label: "Articles", href: "/articles" },
+  { key: "recipes", label: "Recipes", href: "/recipes" },
+  { key: "tracks", label: "Tracks", href: "/tracks" },
+];
+---
+
+<section class="hero">
+  <div class="banner">
+    <div class="stars"></div>
+  </div>
+  <div class="identity">
+    <div class="avatar">
+      <img src={"/profile-picture.png"} alt=`${SITE.Name}'s picture` />
+    </div>
+    <h2 class="name">{SITE.Name}</h2>
+    <p class="bio">{SITE.Bio}</p>
+    <BadgeContainer class="my-4">
+      <!-- Religion badge -->
+      <Badge title="Islam (Muslim)" variant="outline" />
+
+      <!-- Profession badge -->
+      <Badge title="Computer Science" variant="outline" />
+
+      <!-- Birthday badge -->
+      <Badge title="Birthday: Jan 10" variant="outline" />
+
+      <!-- GitHub badge -->
+      <Badge
+        title="GitHub: @rufailimantawa"
+        href="https://github.com/rufailimantawa"
+        variant="outline"
+      />
+
+      <!-- X badge -->
+      <Badge
+        title="X: @rufailimantawa"
+        href="https://x.com/rufailimantawa"
+        variant="outline"
+      />
+
+      <!-- Location badge -->
+      <Badge title="Zamfara, NG" variant="outline" />
+    </BadgeContainer>
+  </div>
+  <nav class="tabs">
+    {
+      tabs.map((tab) => (
+        <a href={tab.href} class:list={{ active: activeTab === tab.key }}>
+          {tab.label}
+        </a>
+      ))
+    }
+  </nav>
+</section>
