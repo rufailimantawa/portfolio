@@ -53,8 +53,11 @@ footer #footer {
 				radial-gradient(1.5px 1.5px at 30% 85%, #fff, transparent),
 				radial-gradient(1px 1px at 95% 75%, #fff, transparent);
 			animation: twinkle 16s linear infinite;
-		}
 
+			@media (prefers-reduced-motion: reduce) {
+				animation: none;
+			}
+		}
 	}
 
 	& .identity {
@@ -91,6 +94,9 @@ footer #footer {
 }
 
 @keyframes twinkle {
+	0% {
+		background-position: 0px 0px;
+	}
 
 	0%,
 	100% {
@@ -98,6 +104,10 @@ footer #footer {
 	}
 
 	50% {
-		opacity: 1i;
+		opacity: 1;
+	}
+
+	100% {
+		background-position: -200px 120px;
 	}
 }
