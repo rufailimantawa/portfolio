@@ -1,7 +1,11 @@
 ---
+import { c } from "@lib/utils";
 
+interface Props {
+  class?: string;
+}
 ---
 
-<div class="max-w-3xl mx-auto px-4">
+<div class={c("max-w-3xl mx-auto px-4", Astro.props.class)}>
   <slot />
 </div>

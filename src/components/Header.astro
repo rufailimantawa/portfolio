@@ -1,15 +1,34 @@
 ---
+import { c } from "@lib/utils";
 import Container from "./Container.astro";
 import Link from "./Link.astro";
 import { SITE } from "@consts";
+
+const links = [
+  { href: "/blog", label: "Blog" },
+  { href: "/notes", label: "Notes" },
+  { href: "/tags", label: "Tags" },
+  { href: "/about", label: "About" },
+];
+const path = Astro.url.pathname;
+const current = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 ---
 
 <header class="header border-b border-gray-300 dark:border-gray-800">
-  <Container>
-    <div class="flex flex-wrap justify-between">
+  <div class="stars-layer z-1"></div>
+  <div class="stars-layer-inner z-1"></div>
+  <Container class="header-inner">
+    <div class="site-brand">
       <Link href="/" underlined={false}>
-        <span class="font-semibold">{SITE.Name}</span>
+        <span class="font-semibold text-2xl">{SITE.Name}</span>
       </Link>
     </div>
+    <nav>
+      {links.map((l) => (
+        <a class={c("active")} href={l.href} aria-current={current(l.href) ? "page" : undefined}>
+          {l.label}
+        </a>
+      ))}
+    </nav>
   </Container>
 </header>

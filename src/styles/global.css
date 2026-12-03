@@ -14,16 +14,61 @@ body {
 }
 
 header {
-	@apply flex items-center fixed top-0 right-0 left-0 py-4 h-16;
+	@apply flex items-center sticky top-0 right-0 left-0;
 	@apply z-65536 backdrop-blur-sm;
+	@apply shadow;
 
-	&>* {
-		@apply flex-1;
+	& .stars-layer {
+		@apply absolute top-0 right-0 bottom-0 left-0;
 	}
-}
 
-main {
-	@apply py-16;
+	.dark & .stars-layer {
+		background:
+			radial-gradient(ellipse 70% 25% at 50% 25%, rgba(80, 39, 120, 0.35), transparent 60%),
+			radial-gradient(ellipse 70% 25% at 50% 75%, rgba(15, 51, 82, 0.3), transparent 60%),
+			linear-gradient(180deg, #0d0b1e 0%, #191233 45%, #0a0a14 100%);
+	}
+
+	& .stars-layer-inner {
+		@apply absolute top-0 right-0 bottom-0 left-0;
+	}
+
+	.dark & .stars-layer-inner {
+		background-image:
+			radial-gradient(1.5px 1.5px at 15% 25%, #fff, transparent),
+			radial-gradient(2px 2px at 75% 15%, #fff, transparent),
+			radial-gradient(7px 2.5px at 35% 49%, #fff, transparent),
+			radial-gradient(1px 1px at 85% 45%, #fff, transparent),
+			radial-gradient(14px 1px at 5% 55%, #fff, transparent),
+			radial-gradient(1px 1px at 55% 80%, #fff, transparent),
+			radial-gradient(1.5px 1.5px at 30% 85%, #fff, transparent),
+			radial-gradient(1px 1px at 95% 75%, #fff, transparent);
+		animation: twinkle 16s linear infinite;
+	}
+
+	.header-inner {
+		@apply w-full flex flex-wrap items-center justify-between gap-2 z-10 px-4 py-2;
+
+		nav {
+			@apply flex gap-1.5 justify-center;
+
+			a {
+				@apply text-gray-600 hover:bg-gray-500/10 dark:hover:bg-gray-500/20 dark:text-gray-400 py-1.5 px-2.5 rounded;
+			}
+
+			a[aria-current="page"] {
+				@apply dark:text-amber-600 font-bold;
+			}
+		}
+
+		@media (max-width: 40rem) {
+			@apply flex-col items-start;
+
+			nav {
+				@apply w-full border-t border-gray-300 dark:border-gray-700;
+			}
+		}
+	}
 }
 
 footer #footer {
